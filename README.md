@@ -5,7 +5,7 @@ API de **Fierro Gym**. La usan dos webs:
 - **App de socios** (celu): [`gym`](https://github.com/luciano130605/gym) → gym.lucianodelapena.com
 - **Panel del gimnasio** (PC): [`gym-admin`](https://github.com/luciano130605/gym-admin) → admin.gym.lucianodelapena.com
 
-Corre en **Northflank** con **Postgres**, en `api.gym.lucianodelapena.com`.
+Corre en **Render** (gratis, `render.yaml`) con **Postgres en Northflank**, en `api.gym.lucianodelapena.com`.
 
 ## Stack
 

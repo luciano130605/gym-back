@@ -1,0 +1,32 @@
+# Render: Blueprint del back de Fierro Gym (plan gratis).
+# Render genera solo JWT_SECRET y ADMIN_PASSWORD; DATABASE_URL se pega a mano (Postgres de Northflank).
+services:
+  - type: web
+    name: gym-back
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    healthCheckPath: /health
+    autoDeploy: true
+    domains:
+      - api.gym.lucianodelapena.com
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: PGSSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@fierro.gym
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://gym.lucianodelapena.com,https://admin.gym.lucianodelapena.com
+      - key: ALLOW_DEMO
+        value: "true"
+      - key: SEED
+        value: "true"

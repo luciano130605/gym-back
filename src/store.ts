@@ -65,8 +65,11 @@ export class PgStore implements Store {
   private constructor(private pool: pg.Pool) {}
 
   static async connect(url: string) {
-    const ssl = /sslmode=(require|verify)/.test(url) ? { rejectUnauthorized: false } : undefined
-    const pool = new pg.Pool({ connectionString: url, ssl, max: 5 })
+    // TLS: si la dirección lo pide (sslmode=…) o PGSSL=true. Se saca sslmode de la URL porque pg lo
+    // interpretaría como "verificar el certificado" y el de la base gestionada es propio.
+    const wantsTls = /[?&]sslmode=(require|verify-ca|verify-full|prefer)/.test(url) || process.env.PGSSL === 'true'
+    const clean = url.replace(/([?&])sslmode=[^&]*&?/, '$1').replace(/[?&]$/, '')
+    const pool = new pg.Pool({ connectionString: clean, ssl: wantsTls ? { rejectUnauthorized: false } : undefined, max: 5 })
     await pool.query(`
       create table if not exists accounts (
         id    text primary key,
